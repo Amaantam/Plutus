@@ -1,0 +1,38 @@
+// bs-status
+
+.bs-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: get-vw(150px) 0 get-vw(60px);
+  @include mq-below($xs) {
+    padding: rem(100px) 0 rem(60px);
+  }
+  .image-wrap {
+    width: get-vw(180px);
+    margin-bottom: get-vw(28px);
+    @include mq-below($xs) {
+      width: rem(100px);
+      margin-bottom: rem(20px);
+    }
+  }
+  .title {
+    font-size: get-vw(34px);
+    line-height: get-vw(42px);
+    margin-bottom: get-vw(22px);
+    @include mq-below($xs) {
+      font-size: rem(20px);
+      line-height: rem(28px);
+      margin-bottom: rem(12px);
+    }
+  }
+  .desc {
+    font-size: get-vw(24px);
+    line-height: get-vw(32px);
+    @include mq-below($xs) {
+      font-size: rem(16px);
+      line-height: rem(24px);
+    }
+  }
+}

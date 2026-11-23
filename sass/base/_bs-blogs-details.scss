@@ -1,0 +1,80 @@
+// bs-blogs-details
+
+.bs-blogs-details {
+  display: flex;
+  flex-direction: column;
+  gap: get-vw(10px);
+  p,
+  li {
+    font-size: get-vw(16px);
+    line-height: get-vw(24px);
+    margin-bottom: get-vw(24px);
+    color: #9c9da1;
+    @include mq-below($xs) {
+      font-size: rem(14px);
+      line-height: rem(20px);
+      margin-bottom: rem(18px);
+    }
+    strong {
+      font-size: get-vw(16px);
+      line-height: get-vw(24px);
+      font-weight: $font-bold;
+      @include mq-below($xs) {
+        font-size: rem(14px);
+        line-height: rem(20px);
+      }
+    }
+  }
+  a {
+    color: #d2d2d2;
+    &:hover {
+      color: var(--clr-white);
+      text-decoration: underline;
+    }
+  }
+  strong {
+    font-size: get-vw(22px);
+    line-height: get-vw(28px);
+    color: rgba($color: #ffffff, $alpha: 1);
+    @include mq-below($xs) {
+      font-size: rem(18px);
+      line-height: rem(24px);
+    }
+  }
+  ol,
+  ul {
+    margin-bottom: get-vw(18px);
+    strong {
+      font-size: get-vw(20px);
+      line-height: get-vw(26px);
+      @include mq-below($xs) {
+        font-size: rem(18px);
+        line-height: rem(24px);
+      }
+    }
+  }
+  li {
+    margin-bottom: get-vw(14px);
+    @include mq-below($xs) {
+      margin-bottom: rem(14px);
+    }
+  }
+  figure {
+    margin: 0 get-vw(48px) get-vw(32px);
+    @include mq-below($xs) {
+      margin: 0 2rem 2rem;
+    }
+    &.wp-block-table {
+      margin: 0 get-vw(48px) get-vw(32px);
+    }
+  }
+  .section-title {
+    font-size: get-vw(26px);
+    font-weight: $font-black;
+    margin-bottom: get-vw(26px);
+    @include mq-below($xs) {
+      font-size: rem(20px);
+      margin-bottom: rem(10px);
+    }
+  }
+}

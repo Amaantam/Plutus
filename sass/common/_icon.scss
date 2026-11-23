@@ -1,0 +1,33 @@
+// icon
+
+.icon {
+  display: flex;
+  cursor: pointer;
+  &.arrow {
+    // @include svg-icon("./static-assets/arrow.png", get-vw(12px), get-vw(12px));
+    background-color: var(--clr-body-bg);
+    position: absolute;
+    flex: none;
+    @include mq-below($xs) {
+      width: rem(9px);
+      height: rem(9px);
+      justify-self: center;
+    }
+  }
+  &.arrow2 {
+    transform: translate(-300%, 300%);
+    display: none;
+  }
+   &.success {
+      width: rem(40px);
+      height: rem(40px);  
+      display: block;
+      position: relative;
+      // background: url(./static-assets/success.png) center no-repeat;
+      background-size: contain;
+      @include mq-below($xs) {
+        width: rem(24px);
+        height: rem(24px);
+      }
+  }
+}

@@ -1,0 +1,43 @@
+// lyt-main
+
+.lyt-main {
+  &.typ-about,
+  &.typ-news,
+  &.typ-blogs,
+  &.typ-career {
+    .bs-section {
+      &.typ-blogs-media {
+        .title {
+          color: var(--clr-light-blue);
+        }
+      }
+      &.typ-contact {
+        .heading {
+          .title {
+            color: var(--clr-light-blue);
+          }
+        }
+        .address-wrap {
+          .title {
+            color: var(--clr-white-8);
+          }
+        }
+      }
+    }
+  }
+  &.typ-what {
+    .bs-section {
+      &.typ-speciality {
+        .sec-head {
+          max-width: max-content;
+          text-align: center;
+          width: 100%;
+          margin: 0 auto;
+        }
+        .sec-title {
+          color: var(--clr-light-blue);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: initial;
+  font-family: $font;
+  font-weight: $font-regular;
+  height: 100%;
+  overflow-x: hidden;
+  font-size: 14px;
+  background-color: var(--clr-body-bg);
+  color: var(--clr-white-8);
+}
+
+textarea {
+  resize: none !important;
+}
+
+/* AOS */
+[data-aos="fade-up"] {
+  transform: translateY(10px) !important;
+  transition-property: transform, opacity;
+  &.aos-animate {
+    transform: translateX(0) !important;
+  }
+}
+
+.cm-not-in-page {
+  left: -99999px;
+  position: absolute;
+  top: -99999px;
+}
+
+.cm-line-break {
+  display: block;
+}
+
+.cm-clear {
+  clear: both;
+}
+
+.cm-hidden {
+  display: none;
+}
+
+.cm-container {
+  max-width: calc(100vw - get-vw(160px));
+  width: 100%;
+  margin: 0 auto;
+  @include mq-below($xs) {
+    max-width: initial;
+    padding: 0 rem(20px);
+  }
+}
+
+.cm-visible-xxs {
+  display: none !important;
+  @include mq-below($xxs) {
+    display: flex !important;
+  }
+}
+
+.cm-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--clr-default);
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  &.active {
+    opacity: 0.5;
+    visibility: visible;
+  }
+}
+
+.cm-bold {
+  font-weight: $font-bold !important;
+}
+
+.cm-icon {
+  background-size: cover;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.wpcf7-response-output {
+  display: none;
+}
+
+.loader {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #ccc;
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

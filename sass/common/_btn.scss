@@ -1,0 +1,93 @@
+// btn
+.btn-solid {
+  width: 100%;
+  max-width: max-content;
+  font-size: get-vw(12px);
+  font-weight: $font-extrabold;
+  letter-spacing: 7%;
+  border-radius: get-vw(36px);
+  padding: get-vw(6px) get-vw(6px) get-vw(6px) get-vw(20px);
+  background-color: var(--clr-violet-bg);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  @include mq-between($xs, $md) {
+    font-size: get-vw(15px);
+  }
+  @include mq-below($xs) {
+    font-size: rem(14px);
+    width: max-content;
+    margin-top: rem(12px);
+    border-radius: rem(36px);
+    padding: rem(6px) rem(6px) rem(6px) rem(20px);
+  }
+  &:hover {
+    .icon {
+      &.arrow1 {
+        animation: arrow1 1s ease-in-out 1;
+      }
+      &.arrow2 {
+        display: flex;
+        animation: arrow2 1s ease-in-out 1;
+      }
+    }
+  }
+}
+
+.arrow-wrap {
+  width: get-vw(24px);
+  height: get-vw(24px);
+  border-radius: get-vw(50px);
+  background-color: white;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  margin-left: get-vw(16px);
+  @include mq-below($xs) {
+    width: rem(24px);
+    height: rem(24px);
+    font-size: rem(14px);
+    margin-left: rem(10px);
+    border-radius: rem(36px);
+  }
+  &:hover {
+    .icon {
+      &.arrow1 {
+        animation: arrow1 1s ease-in-out 1;
+      }
+      &.arrow2 {
+        display: flex;
+        animation: arrow2 1s ease-in-out 1;
+      }
+    }
+  }
+}
+
+@keyframes arrow1 {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(300%, -300%);
+  }
+}
+
+@keyframes arrow2 {
+  0% {
+    transform: translate(-300%, 300%);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}

@@ -1,0 +1,43 @@
+/*
+  Theme Name: plutus-next
+*/
+
+/*
+  @Author : DigitalSalt
+  @Project : plutus-next
+  @Dev : DigitalSalt Dev
+  @Date : 04/08/2025;
+*/
+
+/* config */
+
+@import "config/variables";
+@import "config/mixin";
+
+/* element */
+@import "elements/normalize";
+@import "elements/elements";
+
+/* common */
+@import "common/btn";
+@import "common/common";
+@import "common/icon";
+
+/* base */
+@import "base/bs-header";
+@import "base/bs-section";
+@import "base/bs-banner";
+@import "base/bs-footer";
+@import "base/bs-marquee";
+@import "base/bs-status";
+// @import "base/bs-join-us";
+// @import "base/bs-news";
+// @import "base/bs-contactform";
+@import "base/bs-blogs-details";
+// @import "base/bs-modal";
+
+/* Module */
+@import "module/mod-img-desc";
+
+/* layout */
+@import "layout/lyt-main";

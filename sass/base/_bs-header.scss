@@ -1,0 +1,179 @@
+// bs-header
+
+.bs-header {
+  position: fixed;
+  width: 100vw;
+  transition: all 0.6s ease;
+  z-index: 122;
+  padding: get-vw(20px) 0 0 0;
+  @include mq-below($xs) {
+    position: fixed;
+    transition: all 0.9s ease;
+  }
+  &.bg-sticky {
+    background-color: rgba($color: #080b14, $alpha: 0.6);
+    box-shadow: 0px 2px 0px rgba($color: #000000, $alpha: 0.06);
+    position: fixed;
+    margin-top: 0;
+  }
+  .header-wrap {
+    height: get-vw(92px);
+    padding: get-vw(12px) get-vw(84px) 0 get-vw(54px);
+    z-index: 121;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    @include mq-below($xs) {
+      justify-content: space-between;
+      padding: 0 rem(20px);
+      height: rem(50px);
+      transition: all 0.6s ease;
+    }
+  }
+  .humburger {
+    display: none;
+    z-index: 13;
+    @include mq-below($xs) {
+      width: rem(17px);
+      height: rem(11px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+
+      &.active {
+        z-index: 13;
+        .menu {
+          transform: rotate(45deg) translate(3px, 3px);
+          width: rem(30px);
+          border-radius: rem(20px);
+        }
+
+        .menu1 {
+          transform: rotate(-45deg) translate(3px, -3px);
+          width: rem(30px);
+          border-radius: rem(20px);
+        }
+      }
+    }
+  }
+  .menu {
+    width: 100%;
+    height: rem(3px);
+    border-radius: rem(20px);
+    background: var(--clr-lightgreen);
+    transition: all 0.5s ease-in-out;
+  }
+  .menu1 {
+    height: rem(3px);
+    width: 80%;
+    border-radius: rem(20px);
+    background: var(--clr-lightgreen);
+    transition: all 0.5s ease-in-out;
+  }
+  .image-wrap {
+    height: get-vw(80px);
+    width: get-vw(101.8px);
+    @include mq-below($xs) {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) !important;
+      height: rem(50px);
+      width: rem(63px);
+    }
+  }
+  .nav-active {
+    display: block;
+    transform: translateX(0%);
+  }
+  nav {
+    @include mq-below($xs) {
+      height: 100vh;
+      width: 100%;
+      background: var(--clr-body-bg);
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      transform: translateX(-100%);
+      transition: all 1s ease;
+    }
+
+    .navbar {
+      height: get-vw(42px);
+      width: get-vw(693px);
+      background-color: rgba(4, 8, 32, 0.4);
+      border-radius: get-vw(40px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      @include mq-below($xs) {
+        width: 100%;
+        height: 100%;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: rem(40px);
+        padding-bottom: 0;
+        margin-top: rem(30px);
+        background-color: transparent;
+        border-radius: none;
+        flex-direction: column;
+        gap: rem(40px);
+      }
+
+      .nav-item {
+        // opacity: 40%;
+        font-weight: $font-regular;
+        font-size: get-vw(13px);
+        color: var(--clr-white-6);
+        transition: all 0.3s ease;
+        @include mq-between($xs, $md) {
+          font-size: get-vw(16px);
+        }
+        @include mq-below($xs) {
+          font-size: rem(25px);
+          width: 100%;
+          a {
+            width: 100%;
+            display: block;
+          }
+        }
+        &:hover {
+          color: var(--clr-white);
+        }
+        &.active {
+          color: var(--clr-white);
+        }
+      }
+    }
+  }
+  .border-btn {
+    height: get-vw(39px);
+    width: get-vw(82px);
+    font-weight: $font-bold;
+    font-size: get-vw(12px);
+    background-color: #04082033;
+    opacity: 80%;
+    border-radius: get-vw(36px);
+    border: 1px solid #5643ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    visibility: hidden;
+    @include mq-below($xs) {
+      width: rem(66px);
+      height: rem(31px);
+      font-size: rem(14px);
+      border-radius: rem(36px);
+    }
+    &:hover {
+      background: var(--clr-violet-bg);
+      color: var(--clr-white);
+      opacity: 100%;
+    }
+  }
+}
