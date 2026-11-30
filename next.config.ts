@@ -17,6 +17,15 @@ const nextConfig: NextConfig = {
       @use "config/mixin" as *;
     `,
   },
+   images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "lightsteelblue-worm-895319.hostingersite.com",
+                pathname: "/wp-content/uploads/**",
+            },
+        ],
+    },
 };
 
 export default nextConfig;

@@ -1,20 +1,76 @@
 // mod-img-desc
 
-.mod-cont {
-  width: 100%;
-  height: 100%;
+.mod-img-desc {
+  max-width: rem(308px);
+  min-height: rem(440px);
+  padding: rem(32px) rem(24px) rem(50px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: get-vw(20px);
+  justify-content: center;
+  align-items: center;
+  gap: rem(16px);
+  border-radius: rem(32px);
+  background-color: var(--clr-white-33);
+  box-shadow: 1px 11px 44.3px -2px #0000001a;
   @include mq-below($xs) {
-    width: rem(340px);
-    justify-content: center;
-    align-items: center;
-    padding: rem(12px) rem(32px);
+    min-width: rem(112px);
+    max-width: initial;
+    justify-content: flex-start;
+    min-height: rem(280px);
+    height: 100%;
+    padding: rem(20px) rem(10px);
+    margin-bottom: 0;
   }
-  @include mq-below($xxs) {
-    width: 100%;
-    gap: rem(18px);
+
+  .image-wrap {
+    height: rem(80px);
+    width: rem(80px);
+    @include mq-below($xs) {
+      width: rem(36px);
+      height: rem(36px);
+    }
+  }
+  .data-wrap {
+    text-align: center;
+  }
+  .card-title-wrap {
+    display: flex;
+    flex-direction: column;
+    font-family: $font1;
+    margin-bottom: rem(16px);
+    @include mq-below($xs) {
+      margin-bottom: rem(4px);
+    }
+  }
+  .pre-title {
+    font-size: rem(24px);
+    font-weight: $font-bold;
+    line-height: 89%;
+    order: 1;
+    @include mq-below($xs) {
+      font-size: rem(12px);
+    }
+  }
+  .title {
+    font-size: rem(44px);
+    font-weight: $font-bold;
+    line-height: 89%;
+    order: 2;
+    @include mq-below($xs) {
+      font-size: rem(20px);
+    }
+  }
+  .desc {
+    font-size: rem(14px);
+    font-weight: $font-light;
+    line-height: rem(28px);
+    color: var(--clr-black-12);
+    opacity: 80%;
+    font-family: $font2;
+    order: 3;
+    @include mq-below($xs) {
+      font-size: rem(11px);
+      line-height: rem(18px);
+    }
   }
 }

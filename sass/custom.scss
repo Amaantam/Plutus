@@ -1,22 +1,23 @@
 /*
-  Theme Name: plutus-next
+Theme Name:   plutus-theme
+Template:     blankslate
 */
 
 /*
   @Author : DigitalSalt
-  @Project : plutus-next
+  @Project : Plutus
   @Dev : DigitalSalt Dev
-  @Date : 04/08/2025;
+  @Date : 23/01/2026;
 */
 
 /* config */
 
-@import "config/variables";
 @import "config/mixin";
+@import "config/variables";
 
 /* element */
-@import "elements/normalize";
 @import "elements/elements";
+@import "elements/normalize";
 
 /* common */
 @import "common/btn";
@@ -24,17 +25,15 @@
 @import "common/icon";
 
 /* base */
-@import "base/bs-header";
-@import "base/bs-section";
 @import "base/bs-banner";
 @import "base/bs-footer";
+@import "base/bs-form";
+@import "base/bs-header";
 @import "base/bs-marquee";
-@import "base/bs-status";
-// @import "base/bs-join-us";
-// @import "base/bs-news";
-// @import "base/bs-contactform";
-@import "base/bs-blogs-details";
-// @import "base/bs-modal";
+@import "base/bs-section";
+@import "base/bs-swiper";
+@import "base/bs-portfolio-details";
+@import "base/bs-modal";
 
 /* Module */
 @import "module/mod-img-desc";

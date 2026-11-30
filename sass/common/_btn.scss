@@ -1,93 +1,71 @@
 // btn
-.btn-solid {
-  width: 100%;
-  max-width: max-content;
-  font-size: get-vw(12px);
-  font-weight: $font-extrabold;
-  letter-spacing: 7%;
-  border-radius: get-vw(36px);
-  padding: get-vw(6px) get-vw(6px) get-vw(6px) get-vw(20px);
-  background-color: var(--clr-violet-bg);
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+
+.btn {
+  font-size: rem(16px);
+  line-height: rem(16px);
+  font-weight: $font-regular;
+  width: max-content;
   position: relative;
-  cursor: pointer;
-  z-index: 10;
-  transition: all 0.3s ease;
-  @include mq-between($xs, $md) {
-    font-size: get-vw(15px);
-  }
   @include mq-below($xs) {
-    font-size: rem(14px);
-    width: max-content;
-    margin-top: rem(12px);
-    border-radius: rem(36px);
-    padding: rem(6px) rem(6px) rem(6px) rem(20px);
+    font-size: rem(12px);
   }
-  &:hover {
-    .icon {
-      &.arrow1 {
-        animation: arrow1 1s ease-in-out 1;
-      }
-      &.arrow2 {
-        display: flex;
-        animation: arrow2 1s ease-in-out 1;
-      }
+  &.btn-solid {
+    padding: rem(16px) rem(48px);
+    border-radius: rem(32px);
+    background-color: var(--clr-brown);
+    min-width: rem(120px);
+    color: var(--clr-white);
+    transition: all 0.2s ease-in-out;
+    @include mq-below($xs) {
+      min-width: rme(60px);
+      padding: rem(12px) rem(20px);
+    }
+    &:hover {
+      background-color: var(--clr-brown-orange);
     }
   }
-}
-
-.arrow-wrap {
-  width: get-vw(24px);
-  height: get-vw(24px);
-  border-radius: get-vw(50px);
-  background-color: white;
-  transition: all 0.3s ease;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  margin-left: get-vw(16px);
-  @include mq-below($xs) {
-    width: rem(24px);
-    height: rem(24px);
-    font-size: rem(14px);
-    margin-left: rem(10px);
-    border-radius: rem(36px);
-  }
-  &:hover {
-    .icon {
-      &.arrow1 {
-        animation: arrow1 1s ease-in-out 1;
-      }
-      &.arrow2 {
-        display: flex;
-        animation: arrow2 1s ease-in-out 1;
-      }
+  &.btn-border-white {
+    color: var(--clr-white);
+    padding: rem(16px) rem(48px);
+    border-radius: rem(32px);
+    border: 1px solid var(--clr-white);
+    font-family: $font2;
+    transition: all 0.2s ease-in-out;
+    font-weight: $font-light;
+    @include mq-below($xs) {
+      font-size: rem(10px);
+      line-height: rem(10px);
+      min-width: rme(60px);
+      padding: rem(12px) rem(20px);
+    }
+    &:hover {
+      background-color: var(--clr-brown);
+      border-color: var(--clr-brown);
     }
   }
-}
+  &.btn-link {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      // transition: transform 0.4s ease;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-@keyframes arrow1 {
-  0% {
-    transform: translate(0, 0);
-  }
-
-  100% {
-    transform: translate(300%, -300%);
-  }
-}
-
-@keyframes arrow2 {
-  0% {
-    transform: translate(-300%, 300%);
-  }
-
-  100% {
-    transform: translate(0, 0);
+    &:hover {
+      &::after {
+        transform: scaleX(1);
+      }
+    }
   }
 }

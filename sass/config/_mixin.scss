@@ -185,7 +185,9 @@ $html-font-size: 16px;
 //   // @return #{stripUnit($pxValue) / stripUnit($html-font-size)}rem;
 // }
 
-$vw-viewport: 1440;
+//You can use "sass:math"
+
+$vw-viewport: 1920;
 @function get-vw($font) {
   $vw-context: $vw-viewport * 0.01 * 1px;
   @return math.div($font, $vw-context) * 1vw;

@@ -1,33 +1,75 @@
 // icon
 
 .icon {
-  display: flex;
-  cursor: pointer;
-  &.arrow {
-    // @include svg-icon("./static-assets/arrow.png", get-vw(12px), get-vw(12px));
-    background-color: var(--clr-body-bg);
-    position: absolute;
-    flex: none;
+  width: rem(24px);
+  height: rem(24px);
+  display: block;
+  flex: none;
+  &.support {
+    // @include svg-icon("/static-assets/support.jpg", rem(24px), rem(24px));
+    background-color: var(--clr-dark-brown);
+    background: url("/static-assets/support.svg");
+    height: rem(24px);
+    width: rem(24px);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  &.email {
+    @include svg-icon("/static-assets/mail.svg", rem(24px), rem(24px));
+    background-color: var(--clr-dark-brown);
+  }
+  &.registration {
+    @include svg-icon("/static-assets/issue.svg", rem(24px), rem(24px));
+    background-color: var(--clr-dark-brown);
+  }
+  &.mail {
+    // background: url(./static-assets/contact/mail.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: rem(40px);
+    height: rem(40px);
+  }
+  &.phone {
+    // background: url(./static-assets/contact/phone.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: rem(40px);
+    height: rem(40px);
+  }
+  &.matrix-email {
+    // background: url(./static-assets/contact/matrix-mail.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  &.matrix-phone {
+    // background: url(./static-assets/contact/call.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  &.matrix-location {
+    // background: url(./static-assets/contact/mat-location.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  &.address-icon {
+    // background: url(./static-assets/contact/location.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: rem(40px);
+    height: rem(40px);
+  }
+  &.star {
+    background: url(../../public/static-assets/star.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  &.errors {
+    // @include svg-icon("./static-assets/errors.png", get-vw(160px), get-vw(160px));
+    background-color: var(--clr-primary);
     @include mq-below($xs) {
-      width: rem(9px);
-      height: rem(9px);
+      width: rem(80px);
+      height: rem(80px);
       justify-self: center;
     }
-  }
-  &.arrow2 {
-    transform: translate(-300%, 300%);
-    display: none;
-  }
-   &.success {
-      width: rem(40px);
-      height: rem(40px);  
-      display: block;
-      position: relative;
-      // background: url(./static-assets/success.png) center no-repeat;
-      background-size: contain;
-      @include mq-below($xs) {
-        width: rem(24px);
-        height: rem(24px);
-      }
   }
 }

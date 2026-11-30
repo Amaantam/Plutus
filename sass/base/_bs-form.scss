@@ -1,0 +1,100 @@
+//bs-form
+
+.bs-form {
+  width: rem(837px);
+  // height: rem(479px);
+  padding: rem(40px) rem(32px) rem(32px);
+  background: linear-gradient(104.76deg, rgba(255, 252, 247, 0.58) 19.71%, rgba(255, 246, 235, 0.58) 105.77%);
+  gap: rem(24px);
+  border-radius: rem(32px);
+  backdrop-filter: blur(5px);
+  position: relative;
+  @include mq-below($xs) {
+    width: 100%;
+    border-radius: rem(20px);
+    padding: rem(20px) rem(16px);
+  }
+
+  .contact-form {
+    width: 100%;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(24px);
+    @include mq-below($xs) {
+      width: 100%;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    label {
+      font-size: rem(14px);
+      line-height: rem(16px);
+      font-family: $font2;
+      font-weight: $font-light;
+      color: var(--clr-blue-20);
+      margin-bottom: 5px;
+      display: inline-block;
+      @include mq-below($xs) {
+        font-size: rem(12px);
+        margin-bottom: 4px;
+      }
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      font-size: rem(14px);
+      line-height: rem(24px);
+      font-family: $font2;
+      font-weight: $font-light;
+      border: 1px solid #c4c4c4;
+      border-radius: rem(8px);
+      padding: rem(12px) rem(51px) rem(14px) rem(18px);
+      outline: none;
+      color: var(--cl-red-b1);
+      color: var(--clr-black);
+      @include mq-below($xs) {
+        padding: rem(8px) rem(12px);
+      }
+      &::placeholder {
+        color: var(--clr-red-b5);
+      }
+
+      &:focus {
+        border-color: var(--clr-orange-28);
+      }
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: none;
+      @include mq-below($xs) {
+        min-height: max-content;
+      }
+    }
+
+    &.full {
+      margin-top: 24px;
+    }
+  }
+  .form-submit {
+    text-align: right;
+  }
+  .btn-solid {
+    font-family: $font2;
+    font-weight: $font-light;
+    font-size: rem(15px);
+    margin-top: rem(24px);
+    border: none;
+    cursor: pointer;
+    @include mq-below($xs) {
+      font-size: rem(14px);
+    }
+  }
+}

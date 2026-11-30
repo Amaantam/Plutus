@@ -1,0 +1,250 @@
+// bs-portfolio-details
+
+.bs-portfolio-details {
+  margin-top: rem(-184px);
+  @include mq-below($xs) {
+    margin-top: rem(-84px);
+  }
+  .details-cont {
+    padding: rem(100px) 0;
+    @include mq-below($xs) {
+      padding: rem(60px) 0;
+    }
+    &:nth-of-type(even) {
+      .sec-cont {
+        grid-template-columns: 1.2fr 1fr;
+
+        .image-wrap {
+          order: 2;
+        }
+
+        .content-wrap {
+          order: 1;
+        }
+      }
+    }
+  }
+  .sec-head {
+    margin: 0 auto rem(60px);
+    text-align: center;
+    @include mq-below($xs) {
+      margin: 0 auto rem(24px);
+    }
+
+    .sec-title {
+      font-size: rem(54px);
+      line-height: rem(60px);
+      color: var(--clr-brown);
+      margin-bottom: rem(24px);
+
+      @include mq-below($xs) {
+        font-size: rem(32px);
+        line-height: rem(32px);
+        font-weight: $font-semibold;
+        margin-bottom: rem(24px);
+      }
+      span {
+        display: block;
+      }
+    }
+    .sec-desc {
+      font-size: rem(16px);
+      line-height: rem(28px);
+      color: var(--clr-black-12);
+      letter-spacing: 0.8px;
+      font-weight: $font-light;
+      font-family: $font2;
+      max-width: 90%;
+      width: 100%;
+      margin: 0 auto;
+      @include mq-below($xs) {
+        font-size: rem(12px);
+        line-height: rem(20px);
+        letter-spacing: 0.24px;
+        color: var(--clr-black);
+      }
+    }
+  }
+
+  .sec-cont {
+    display: flex;
+    gap: rem(30px);
+    align-items: center;
+    @include mq-below($xs) {
+      flex-direction: column;
+      gap: rem(16px);
+    }
+
+    .image-wrap {
+      min-width: rem(406px);
+      max-width: rem(406px);
+      width: 100%;
+      overflow: hidden;
+      border-radius: rem(24px);
+      @include mq-below($xs) {
+        min-width: initial;
+        max-width: initial;
+        border-radius: rem(24px);
+      }
+      img {
+        width: 100%;
+        object-fit: cover;
+        @include mq-below($xs) {
+        }
+      }
+    }
+
+    .content-wrap {
+      display: grid;
+      gap: rem(8px);
+      flex: 100%;
+
+      .info-card {
+        background: var(--clr-white);
+        padding: rem(40px) rem(24px);
+        border-radius: rem(32px);
+        box-shadow: 1px 11px 44.3px -2px rgba(0, 0, 0, 0.1);
+        @include mq-below($xs) {
+          padding: rem(24px) rem(16px) rem(32px);
+          border-radius: rem(24px);
+        }
+        .head-content {
+          display: flex;
+          justify-content: flex-start;
+          gap: rem(24px);
+          @include mq-below($xs) {
+            gap: rem(12px);
+            align-items: center;
+          }
+        }
+        .icon-wrap {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: rem(48px);
+          height: rem(48px);
+          border-radius: 50%;
+          background-color: var(--clr-light-orange);
+          flex: none;
+          @include mq-below($xs) {
+            width: rem(36px);
+            height: rem(36px);
+          }
+          .star {
+            width: rem(32px);
+            height: rem(32px);
+            animation: starPulse 2.5s ease-in-out infinite;
+            transform-origin: center;
+            @include mq-below($xs) {
+              width: rem(24px);
+              height: rem(24px);
+            }
+          }
+        }
+        .head-wrap {
+          display: flex;
+        }
+        .i-title {
+          font-size: rem(24px);
+          line-height: rem(24px);
+          font-weight: $font-bold;
+          font-family: $font3;
+          color: var(--clr-black-18);
+          @include mq-below($xs) {
+            font-size: rem(18px);
+          }
+        }
+        .i-desc {
+          font-size: rem(14px);
+          line-height: rem(16px);
+          letter-spacing: 0.14px;
+          font-family: $font2;
+          color: var(--clr-brown);
+          text-transform: uppercase;
+          margin-top: rem(8px);
+          @include mq-below($xs) {
+            font-size: rem(12px);
+            margin-top: 4px;
+            letter-spacing: 1.2px;
+          }
+        }
+
+        .sub-list {
+          margin-top: rem(32px);
+          display: flex;
+          flex-direction: column;
+          gap: rem(18px);
+          padding-left: rem(72px);
+          @include mq-below($xs) {
+            margin-top: rem(20px);
+            gap: rem(16px);
+            padding-left: rem(32px);
+          }
+        }
+        .sub-item {
+          font-size: rem(18px);
+          line-height: rem(28px);
+          color: var(--clr-black);
+          font-family: $font2;
+          font-weight: $font-light;
+          position: relative;
+          @include mq-below($xs) {
+            font-size: rem(14px);
+            line-height: rem(21.56px);
+          }
+          &::before {
+            content: "";
+            position: absolute;
+            width: rem(12px);
+            height: rem(12px);
+            background-color: var(--clr-gold);
+            left: rem(-36px);
+            top: rem(8px);
+            border-radius: 50%;
+            @include mq-below($xs) {
+              width: rem(8px);
+              height: rem(8px);
+              left: rem(-20px);
+            }
+          }
+        }
+      }
+    }
+  }
+  .disclaimer-wrap {
+    margin-bottom: rem(100px);
+    padding: rem(32px) rem(48px);
+    border-radius: rem(32px);
+    font-family: $font2;
+    font-weight: $font-light;
+    color: var(--clr-brown-grey);
+    background: linear-gradient(180deg, rgba(246, 246, 246, 0.05), rgba(205, 255, 241, 0.67) 117.5%, #c0c2ff 238.21%);
+    @include mq-below($xs) {
+      margin-bottom: rem(60px);
+      padding: rem(24px);
+      border-radius: rem(24px);
+    }
+    .d-title {
+      font-size: rem(18px);
+      line-height: rem(18px);
+      letter-spacing: 0.9px;
+      font-weight: $font-bold;
+      color: var(--clr-black-9);
+      // opacity: 60%;
+      @include mq-below($xs) {
+        font-size: rem(16px);
+      }
+    }
+    .d-desc {
+      font-size: rem(16px);
+      line-height: rem(16px);
+      letter-spacing: 0.8px;
+      margin-top: rem(8px);
+      color: ar(--clr-black-6);
+      @include mq-below($xs) {
+        margin-top: rem(6px);
+        font-size: rem(14px);
+      }
+    }
+  }
+}
