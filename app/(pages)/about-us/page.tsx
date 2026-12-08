@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { getPageBySlug, getMediaById } from "@/lib/wordpress";
 import BestAbout from "@/components/bestAbout/BestAbout";
+import Leaders from "@/components/leader/Leaders";
 import { RevealAnimation } from "@/lib/RevealAnimation";
 
 // Banner interfaces
@@ -51,6 +52,33 @@ interface InvestorSection {
     card?: InvestorCard[];
 }
 
+// Leadership interfaces
+interface LeaderItem {
+    title?: string;
+    role?: string;
+    desc?: string;
+    image?: number | {
+        url?: string;
+        alt?: string;
+    };
+}
+
+interface LeadersSection {
+    pre_title?: string;
+    title?: string;
+    directors?: LeaderItem[];
+    mentors?: LeaderItem[];
+    partner?: LeaderItem[];
+}
+
+interface ResolvedLeader {
+    title: string;
+    role: string;
+    desc: string;
+    imageUrl: string;
+    imageAlt: string;
+}
+
 // Main ACF interface
 interface AboutUsACF {
     banner?: BannerSection;
@@ -67,10 +95,40 @@ interface AboutUsACF {
 
     about_investor_section?: Record<string, unknown>;
     about_global_section?: Record<string, unknown>;
+
+    leaders_section?: LeadersSection;
 }
 
 interface AboutUsPageData {
     acf?: AboutUsACF;
+}
+
+// Resolve leadership images
+async function resolveLeaders(
+    items: LeaderItem[] = []
+): Promise<ResolvedLeader[]> {
+    return Promise.all(
+        items.map(async (item) => {
+            const imageData =
+                typeof item.image === "number"
+                    ? await getMediaById(item.image)
+                    : null;
+
+            return {
+                title: item.title ?? "",
+                role: item.role ?? "",
+                desc: item.desc ?? "",
+                imageUrl:
+                    typeof item.image === "number"
+                        ? imageData?.source_url ?? ""
+                        : item.image?.url ?? "",
+                imageAlt:
+                    typeof item.image === "number"
+                        ? imageData?.alt_text ?? ""
+                        : item.image?.alt ?? "",
+            };
+        })
+    );
 }
 
 export default async function AboutUs() {
@@ -109,25 +167,30 @@ export default async function AboutUs() {
         })
     );
 
+    // Leadership section
+    const leadersSection = sections.leaders_section ?? null;
+
+    const [directors, mentors, partners] = await Promise.all([
+        resolveLeaders(leadersSection?.directors),
+        resolveLeaders(leadersSection?.mentors),
+        resolveLeaders(leadersSection?.partner),
+    ]);
+
     return (
-        <main>
+        <>
             {/* Banner */}
             <div className="bs-banner typ-about">
                 <div className="cm-container">
                     <div className="banner-wrap">
                         <div className="banner-details">
                             <RevealAnimation delay={100}>
-                                <p
-                                    className="pre-title"
-                                >
+                                <p className="pre-title">
                                     {bannerSection?.pre_title ?? ""}
                                 </p>
                             </RevealAnimation>
 
                             <RevealAnimation delay={200}>
-                                <h2
-                                    className="title"
-                                >
+                                <h2 className="title">
                                     {bannerSection?.title?.map((item, index) => (
                                         <span key={index}>{item.text}</span>
                                     ))}
@@ -136,9 +199,7 @@ export default async function AboutUs() {
 
                             {bannerSection?.description && (
                                 <RevealAnimation delay={300}>
-                                    <p
-                                        className="desc"
-                                    >
+                                    <p className="desc">
                                         {bannerSection.description}
                                     </p>
                                 </RevealAnimation>
@@ -162,9 +223,7 @@ export default async function AboutUs() {
                             )}
                         </div>
 
-                        <div
-                            className="image-wrap"
-                        >
+                        <div className="image-wrap">
                             <RevealAnimation delay={300}>
                                 {bannerImage?.source_url && (
                                     <Image
@@ -191,27 +250,19 @@ export default async function AboutUs() {
                         <div className="wrapper">
                             <div className="sec-head">
                                 <RevealAnimation delay={100}>
-                                    <p
-                                        className="sec-pre-title"
-                                    >
+                                    <p className="sec-pre-title">
                                         {investorSection?.pre_title ?? ""}
                                     </p>
                                 </RevealAnimation>
 
                                 <RevealAnimation delay={200}>
-                                    <h2
-                                        className="sec-title"
-                                        data-aos-offset="100"
-                                        data-aos="fade-up"
-                                        data-aos-duration="600"
-                                        data-aos-delay="200"
-                                    >
+                                    <h2 className="sec-title">
                                         {investorSection?.title ?? ""}
                                     </h2>
                                 </RevealAnimation>
                             </div>
 
-                            <div className="">
+                            <div>
                                 <BestAbout cards={investorValue} />
                             </div>
                         </div>
@@ -219,7 +270,14 @@ export default async function AboutUs() {
                 </div>
             </section>
 
-            {/*  */}
-        </main>
+            {/* Leaders */}
+            <Leaders
+                preTitle={leadersSection?.pre_title ?? ""}
+                title={leadersSection?.title ?? ""}
+                directors={directors}
+                mentors={mentors}
+                partners={partners}
+            />
+        </>
     );
 }

@@ -198,7 +198,7 @@
     &::before {
       content: "";
       position: absolute;
-      // background: url("../../themes/plutus-theme/static-assets/banner-circle.png");
+      background: url("/static-assets/banner-circle.png");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -613,7 +613,7 @@
       height: 100%;
       display: block;
       position: absolute;
-      // background: url(./static-assets/about/about-banner-bg-dot.png);
+      background: url('/static-assets/about/about-banner-bg-dot.png');
       background-repeat: no-repeat;
       background-size: cover;
       @include mq-below($xs) {
@@ -684,7 +684,7 @@
         width: 117%;
         max-height: 71.75rem;
         height: 104%;
-        // background: url(./static-assets/circle-img.png);
+        background: url('/static-assets/circle-img.png');
         background-repeat: no-repeat;
         background-size: cover;
         position: absolute;
@@ -712,7 +712,7 @@
     .earth-background {
       width: 100%;
       height: 100%;
-      // background: url(./static-assets/contact/contact-bg.jpg);
+      background: url('/static-assets/contact/contact-bg.jpg');
       background-repeat: no-repeat;
       background-size: cover;
       background-position: bottom;

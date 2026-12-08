@@ -1,116 +1,180 @@
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  line-height: initial;
-  font-family: $font1;
-  font-weight: $font-regular;
-  background-color: var(--clr-white);
-  color: var(--clr-black);
-  height: 100%;
-  overflow-x: hidden;
-  // font-size: 14px;
-  &.no-scroll {
-    overflow: hidden;
+  html {
+    scroll-behavior: smooth;
   }
-  &.typ-dark,
-    &.error404{
-      .bs-header{
-        background-color: var(--clr-black-12);
-      }
+  html.lenis,
+  html.lenis body {
+      height: auto;
+  }
+
+  .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+      overflow: hidden;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+  }
+
+
+  .page-transition-wrapper {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+  }
+
+  .transition-content {
+      position: relative;
+      min-height: 100%;
+      transform-origin: center center;
+  }
+
+  .transition-bubble {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      background: #171717;
+
+      clip-path: circle(0% at 50% 100%);
+      will-change: clip-path;
+  }
+
+  .site-header {
+      z-index: 9999;
+  }
+  body {
+    line-height: initial;
+    font-family: $font1;
+    font-weight: $font-regular;
+    background-color: var(--clr-white);
+    color: var(--clr-black);
+    height: 100%;
+    overflow-x: hidden;
+    // font-size: 14px;
+    &.no-scroll {
+      overflow: hidden;
     }
-}
-
-.cm-line-break {
-  display: block;
-}
-
-.cm-hidden {
-  display: none;
-}
-
-.cm-container {
-  width: 100%;
-  max-width: rem(1280px);
-  margin: 0 auto;
-  @include mq-below($lg) {
-    max-width: rem(1170px);
+    &.typ-dark,
+      &.error404{
+        .bs-header{
+          background-color: var(--clr-black-12);
+        }
+      }
   }
-  @include mq-below($sm) {
-    padding: 0 rem(20px);
-  }
-  @include mq-below($xs) {
-    padding: 0 rem(24px);
-  }
-}
 
-.wpcf7-response-output {
-  display: none;
-}
-
-/* AOS */
-[data-aos="fade-up"] {
-  transform: translateY(10px) !important;
-  transition-property: transform, opacity;
-  &.aos-animate {
-    transform: translateX(0) !important;
+  .cm-line-break {
+    display: block;
   }
-}
 
-@media only screen and (min-width: $xxxl) {
-  html {
-    font-size: 18px;
+  .cm-hidden {
+    display: none;
   }
+
   .cm-container {
-    max-width: rem(1370px);
+    width: 100%;
+    max-width: rem(1280px);
+    margin: 0 auto;
+    @include mq-below($lg) {
+      max-width: rem(1170px);
+    }
+    @include mq-below($sm) {
+      padding: 0 rem(20px);
+    }
+    @include mq-below($xs) {
+      padding: 0 rem(24px);
+    }
   }
-}
-@media only screen and (min-width: $xxl) {
-  html {
-    font-size: 17px;
-  }
-}
-@media only screen and (max-width: $lg) {
-  html {
-    font-size: 15px;
-  }
-}
-@media only screen and (max-width: $md) {
-  html {
-    font-size: 13px;
-  }
-}
-@media only screen and (max-width: $sm) {
-  html {
-    font-size: 12px;
-  }
-}
-@media only screen and (max-width: $xs) {
-  html {
-    font-size: 16px;
-  }
-}
 
-@keyframes modalFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+  .wpcf7-response-output {
+    display: none;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-@keyframes starPulse {
-  0% {
-    transform: scale(1);
+  /* AOS */
+  [data-aos="fade-up"] {
+    transform: translateY(10px) !important;
+    transition-property: transform, opacity;
+    &.aos-animate {
+      transform: translateX(0) !important;
+    }
   }
-  50% {
-    transform: scale(1.15);
+
+  @media only screen and (min-width: $xxxl) {
+    html {
+      font-size: 18px;
+    }
+    .cm-container {
+      max-width: rem(1370px);
+    }
   }
-  100% {
-    transform: scale(1);
+  @media only screen and (min-width: $xxl) {
+    html {
+      font-size: 17px;
+    }
   }
+  @media only screen and (max-width: $lg) {
+    html {
+      font-size: 15px;
+    }
+  }
+  @media only screen and (max-width: $md) {
+    html {
+      font-size: 13px;
+    }
+  }
+  @media only screen and (max-width: $sm) {
+    html {
+      font-size: 12px;
+    }
+  }
+  @media only screen and (max-width: $xs) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  @keyframes modalFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes starPulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.15);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+
+   .contact-3d {
+    width: 100%;
+    height: 480px;
+    position: relative;
+    cursor: grab;
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    canvas {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    @include mq-below($sm) {
+        height: 300px;
+    }
 }

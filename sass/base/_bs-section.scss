@@ -1390,7 +1390,7 @@
         font-weight: $font-medium;
         font-family: $font2;
         line-height: rem(24px);
-        color: var(--clr-brown-8);
+        // color: var(--clr-brown-8);
         &::before {
           content: "";
           position: absolute;
@@ -1818,7 +1818,7 @@
       .bg-image {
         width: rem(460px);
         height: rem(460px);
-        // background: url(./static-assets/contact/chat-bubble.png);
+        background: url('/static-assets/contact/chat-bubble.png');
         background-size: cover;
         background-repeat: no-repeat;
         position: relative;
@@ -1833,11 +1833,12 @@
           left: 0;
         }
       }
+     
       .star {
         display: inline-block;
         width: rem(117.44px);
         height: rem(100.44px);
-        // background: url(./static-assets/contact/star.jpg);
+        background: url('/static-assets/contact/star.jpg');
         background-size: cover;
         background-repeat: no-repeat;
         top: rem(53px);

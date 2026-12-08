@@ -1,8 +1,7 @@
-
 'use client';
 
 import { motion } from 'motion/react';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 interface RevealProps {
     children: ReactNode;
@@ -20,6 +19,16 @@ export function RevealAnimation({
     className,
 }: RevealProps) {
 
+    const [pageReady, setPageReady] = useState(false);
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            setPageReady(true);
+        }, 950);
+
+        return () => window.clearTimeout(timer);
+    }, []);
+
     const hidden = type === 'fade-up'
         ? { opacity: 0, y: 24 }
         : { opacity: 0, y: 0 };
@@ -32,17 +41,16 @@ export function RevealAnimation({
             {...(
                 isActive === undefined
                     ? {
-                        whileInView: visible,
-                        viewport: { once: true, amount: 0.3 },
+                        animate: pageReady ? visible : hidden,
                     }
                     : {
-                        animate: isActive ? visible : hidden,
+                        animate: pageReady && isActive ? visible : hidden,
                     }
             )}
             transition={{
-                duration: 0.6,
+                duration: 0.8,
                 delay: delay / 1000,
-                ease: 'easeOut',
+                ease: [0.22, 1, 0.36, 1],
             }}
             className={className}
         >
